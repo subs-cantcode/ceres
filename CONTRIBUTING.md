@@ -4,7 +4,7 @@ Thanks for wanting to contribute! Ceres is a small personal project shared publi
 
 ## Before opening an issue
 
-- Check `README.md` "Known limitations" first.
+- Check `README.md` first.
 - For provider sign-in / bot-check issues, mention which provider and include terminal output only. Never paste chat content, cookies, or session tokens.
 
 ## Pull requests
