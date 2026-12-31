@@ -11,6 +11,15 @@
 
 ---
 
+## Download
+
+- **Clone:**
+  ```sh
+  git clone https://github.com/subs-cantcode/ceres.git
+  cd ceres
+
+Save the file, then tell me "saved" and we’ll move to the next step (committing and pushing that README change).
+
 ## What it is
 
 Ceres replaces a pile of browser tabs with a clean desktop window for the AI services you actually use:

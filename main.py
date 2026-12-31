@@ -24,6 +24,7 @@ def acquire_instance_lock():
 
 def main():
     os.umask(0o077)
+    os.environ["QT_STYLE_OVERRIDE"] = "Fusion"
 
     app = QApplication(sys.argv)
     app.setApplicationName("Ceres")

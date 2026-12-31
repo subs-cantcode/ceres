@@ -9,3 +9,9 @@ venv/
 *.log
 state.json
 instance.lock
+.build-venv/
+build/
+dist/
+AppDir/
+*.AppImage
+*.spec
