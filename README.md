@@ -46,7 +46,11 @@ Built for **CachyOS / GNOME / Wayland**, single user, with **Python + PySide6 + 
 
 ## Screenshots
 
-Add your screenshots here (for example `docs/screenshot.png`):
+![Ceres — 2 panes](docs/demo-screenshot-1.png)
+*2-pane layout*
 
-```markdown
-![Ceres — 2 panes](docs/screenshot.png)
+![Ceres — 3 panes](docs/demo-screenshot-2.png)
+*3-pane layout*
+
+![Ceres — another layout](docs/demo-screenshot-3.png)
+![Ceres — another layout](docs/demo-screenshot-4.png)
