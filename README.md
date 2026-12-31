@@ -13,12 +13,11 @@
 
 ## Download
 
-- **Clone:**
+- **AppImage (Linux x86_64 — recommended):**
+  [Download Ceres-x86_64.AppImage](https://github.com/subs-cantcode/ceres/releases/latest/download/Ceres-x86_64.AppImage)
   ```sh
-  git clone https://github.com/subs-cantcode/ceres.git
-  cd ceres
-
-Save the file, then tell me "saved" and we’ll move to the next step (committing and pushing that README change).
+  chmod +x Ceres-x86_64.AppImage
+  ./Ceres-x86_64.AppImage
 
 ## What it is
 
