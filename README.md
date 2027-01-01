@@ -20,8 +20,7 @@
   ./Ceres-x86_64.AppImage
 
 ## What it is
-
-Ceres replaces a pile of browser tabs with a clean desktop window for the AI services you actually use:
+The name Ceres sounds unfamiliar but it sounds cool since its name of an asteriod and I thought it up for myself. It is simple app, which replaces a pile of browser 30-40 tabs you've been working on, with a clean desktop window for the AI services you actually use. This was indeed needed to reduce distraction from other tabs and helps you keep focused on single app while working on another browser. The app consists of these following AI porviders:
 
 - **Perplexity**
 - **ChatGPT**
