@@ -9,7 +9,8 @@
 ## 1. Goal
 A personal Linux app showing several AI chat websites side by side, replacing many browser tabs and reducing RAM use.
 
-**Target:** CachyOS, GNOME, Wayland. Single user.
+**Native:** Linux
+**Target:** Windows, MacOS
 
 ## 2. Stack
 - Python + PySide6 (Qt Widgets) + Qt WebEngine
@@ -30,9 +31,9 @@ Define them in one list so adding a provider takes one line.
 ## 4. Layout
 ```
 ┌──┬──────────────┬──────────────┐
-│ ☰│ Claude       │ Gemini       │
+│☰ │Claude        │ Gemini       │
 │  ├──────────────┼──────────────┤
-│ ⚙│ DeepSeek     │ Perplexity   │
+│⚙ │ DeepSeek     │ Perplexity   │
 └──┴──────────────┴──────────────┘
 ```
 - Slim left sidebar. `☰` opens the provider picker (checkboxes).
@@ -52,7 +53,7 @@ Define them in one list so adding a provider takes one line.
 | Muted text | `#9C968A` |
 | Accent / focus | `#5FB3A8` |
 
-The table above is the default, "Charcoal". `⚙` in the sidebar opens a palette picker.
+The table above is the default, "Charcoal". `⚙` in the sidebar opens a palette picker. Anyone contributing can add more color palettes of their choice by downloading the source code. 
 
 | Palette | Background | Surface | Text | Muted | Accent |
 |---|---|---|---|---|---|
