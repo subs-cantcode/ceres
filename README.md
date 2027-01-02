@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.2.0/Ceres_0.2.0_amd64.AppImage">🐧 Linux (.AppImage)</a>
+  <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.0.3/Ceres_0.0.3_amd64.AppImage">🐧 Linux (.AppImage)</a>
   &nbsp;
-  <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.2.0/Ceres_0.2.0_x64.msi">🪟 Windows (.msi)</a>
+  <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.0.3/Ceres_0.0.3_x64.msi">🪟 Windows (.msi)</a>
   &nbsp;
-  <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.2.0/Ceres_0.2.0_aarch64.dmg">🍎 macOS (.dmg)</a>
+  <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.0.3/Ceres_0.0.3_aarch64.dmg">🍎 macOS (.dmg)</a>
 </p>
 
 ---
