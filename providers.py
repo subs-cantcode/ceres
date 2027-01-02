@@ -37,11 +37,11 @@ PROVIDERS = [
         "url": "https://claude.ai",
         "allowed_hosts": ["claude.ai", "www.claude.ai"],
     },
-    {
+        {
         "id": "odysseus",
         "name": "Odysseus",
-        "url": "http://localhost:7011",
-        "allowed_hosts": ["localhost", "127.0.0.1"],
+        "url": "http://127.0.0.1:7011",
+        "allowed_hosts": ["127.0.0.1", "localhost"],
     },
 ]
 
@@ -76,14 +76,15 @@ def is_allowed_url(provider, url):
         parsed = urlparse(url)
     except ValueError:
         return False
-    allowed = [h.lower() for h in provider.get("allowed_hosts", [])]
+
     host = (parsed.hostname or "").lower()
+    allowed = [h.lower() for h in provider.get("allowed_hosts", [])]
     if host not in allowed:
         return False
+
     if parsed.scheme == "https":
         return True
-    # allow http only for localhost / loopback providers (e.g. Odysseus)
-    if parsed.scheme == "http" and host in ("localhost", "127.0.0.1"):
+    if parsed.scheme == "http" and host in ("127.0.0.1", "localhost"):
         return True
     return False
 
