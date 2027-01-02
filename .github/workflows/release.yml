@@ -26,6 +26,11 @@ jobs:
       - name: Install frontend dependencies
         run: npm install
 
+      - name: Install system dependencies
+        run: |
+          apt-get update
+          apt-get install -y libwebkit2gtk-4.0-dev libappindicator3-dev librsvg2-dev pathelf
+
       - name: Build Tauri app (release)
         run: cargo build --release
 
