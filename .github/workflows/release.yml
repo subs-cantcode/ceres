@@ -6,7 +6,7 @@ on:
       - 'v*'
 
 jobs:
-  release:
+  build:
     name: Build and Release
     runs-on: ubuntu-latest
     permissions:
@@ -26,10 +26,15 @@ jobs:
       - name: Install frontend dependencies
         run: npm install
 
+      - name: Install system libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.0-dev libappindicator3-dev librsvg2-dev pathelf
+
       - name: Build release binary
         run: cargo build --release
 
-      - name: Create Release and upload binary
+      - name: Create Release
         uses: softprops/action-gh-release@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -43,7 +48,7 @@ jobs:
 
             | Platform | File |
             |----------|------|
-            | Linux (binary) | [ceres](https://github.com/subs-cantcode/ceres/releases/download/${{ github.ref_name }}/ceres) |
+            | Linux | [ceres](https://github.com/subs-cantcode/ceres/releases/download/${{ github.ref_name }}/ceres) |
 
             ## Features
 
