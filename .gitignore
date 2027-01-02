@@ -15,3 +15,14 @@ dist/
 AppDir/
 *.AppImage
 *.spec
+
+# Blood
+.blood/
+*.exe
+*.dll
+*.pdb
+*.lib
+*.exp
+*.o
+*.obj
+/ceres

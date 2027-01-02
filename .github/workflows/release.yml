@@ -1,0 +1,17 @@
+name: release
+on:
+  push:
+    tags: ['v*.*.*']
+
+jobs:
+  release:
+    # Reusable BloodSugar workflow: one tag builds macOS, Linux and Windows
+    # natively (one job per platform, on a machine of that platform), then
+    # publishes a GitHub Release with archives, checksums and installers.
+    uses: z99wE/BloodSugar/.github/workflows/blood-release.yml@v0.1.0
+    permissions:
+      contents: write
+      id-token: write
+    secrets:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      TAP_GITHUB_TOKEN: ${{ secrets.TAP_GITHUB_TOKEN }}
