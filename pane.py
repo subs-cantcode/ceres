@@ -7,9 +7,9 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import (
     QWidget, QVBoxLayout, QHBoxLayout, QLabel, QToolButton,
-    QStackedWidget, QPushButton, QMenu
+    QStackedWidget, QPushButton, QMenu, QFileDialog
 )
-from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineSettings
+from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineSettings, QWebEngineProfile
 from PySide6.QtWebEngineWidgets import QWebEngineView
 
 from providers import is_allowed_url, is_auth_url, is_popup_url
@@ -159,6 +159,50 @@ class ProviderPage(QWebEnginePage):
         return []
 
 
+class ImageSaveWebEngineView(QWebEngineView):
+    """A web view that offers 'Save image as…' when an image is right-clicked.
+
+    The image URL under the cursor is read from the page with a small snippet
+    of JavaScript, then handed off to Pane so it can be downloaded to disk.
+    """
+    save_image_requested = Signal(QUrl)
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+
+    def contextMenuEvent(self, event):
+        pos = event.pos()
+        script = (
+            "(function() {"
+            "  var el = document.elementFromPoint(%d, %d);"
+            "  var img = null;"
+            "  if (el) {"
+            "    if (typeof el.closest === 'function') img = el.closest('img');"
+            "    if (!img && el.tagName === 'IMG') img = el;"
+            "  }"
+            "  return img && img.src ? String(img.src) : '';"
+            "})()" % (pos.x(), pos.y())
+        )
+        # The page lookup is async, so the menu is built in the callback.
+        self.page().runJavaScript(
+            script, lambda src, p=pos: self._handle_image_src(src, p)
+        )
+        event.accept()
+
+    def _handle_image_src(self, src, pos):
+        if not (src and isinstance(src, str) and src.strip()):
+            return
+        url = QUrl(src)
+        if not url.isValid():
+            return
+        menu = QMenu(self)
+        action = menu.addAction("Save image as\u2026")
+        global_pos = self.mapToGlobal(pos)
+        chosen = menu.exec(global_pos)
+        if chosen is action:
+            self.save_image_requested.emit(url)
+
+
 class Pane(QWidget):
     close_requested = Signal(str)
     maximize_requested = Signal(str)
@@ -239,11 +283,14 @@ class Pane(QWidget):
         load_layout.addStretch(1)
         self.stack.addWidget(self.loading_page)
 
-        self.view = QWebEngineView()
+        self.view = ImageSaveWebEngineView()
         self.view.setAcceptDrops(False)
         self.page = ProviderPage(provider, profile, self.view)
         self.view.setPage(self.page)
+        self.view.save_image_requested.connect(self._save_image)
         self.stack.addWidget(self.view)
+
+        self.page.profile().downloadRequested.connect(self._on_download_requested)
 
         self.error_page = QWidget()
         err = QVBoxLayout(self.error_page)
@@ -377,6 +424,29 @@ class Pane(QWidget):
         self.loaded_once = False
         self.stack.setCurrentWidget(self.loading_page)
         self.view.reload()
+
+    def _save_image(self, url):
+        if not url or not url.isValid():
+            return
+        # downloadRequested is handled by _on_download_requested, which lets
+        # the user pick where to save the file.
+        self.page.download(url)
+
+    def _on_download_requested(self, download):
+        suggested = download.suggestedFileName() or "image.png"
+        directory = download.downloadDirectory() or ""
+        default = directory + "/" + suggested if directory else suggested
+        path, _ = QFileDialog.getSaveFileName(
+            self,
+            "Save image",
+            default,
+            "Images (*.png *.jpg *.jpeg *.webp *.gif);;All files (*)",
+        )
+        if path:
+            download.setDownloadFileName(path)
+            download.accept()
+        else:
+            download.cancel()
 
     def _on_url_changed(self, url):
         text = url.toString()
