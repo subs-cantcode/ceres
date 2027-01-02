@@ -26,18 +26,15 @@ jobs:
       - name: Install frontend dependencies
         run: npm install
 
-      - name: Install system dependencies
+      - name: Install system libraries
         run: |
-          apt-get update
-          apt-get install -y libwebkit2gtk-4.0-dev libappindicator3-dev librsvg2-dev pathelf
+          apt-get update -qq
+          apt-get install -y -qq libwebkit2gtk-4.0-dev libappindicator3-dev librsvg2-dev pathelf
 
-      - name: Build Tauri app (release)
+      - name: Build release binary
         run: cargo build --release
 
-      - name: Bundle with Tauri
-        run: npm run tauri build
-
-      - name: Create Release
+      - name: Create Release and upload binary
         uses: softprops/action-gh-release@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -51,9 +48,7 @@ jobs:
 
             | Platform | File |
             |----------|------|
-            | Linux (.AppImage) | [Ceres_${{ github.ref_name }}_amd64.AppImage](https://github.com/subs-cantcode/ceres/releases/download/${{ github.ref_name }}/Ceres_${{ github.ref_name }}_amd64.AppImage) |
-            | Windows (.msi) | [Ceres_${{ github.ref_name }}_x64.msi](https://github.com/subs-cantcode/ceres/releases/download/${{ github.ref_name }}/Ceres_${{ github.ref_name }}_x64.msi) |
-            | macOS (.dmg) | [Ceres_${{ github.ref_name }}_aarch64.dmg](https://github.com/subs-cantcode/ceres/releases/download/${{ github.ref_name }}/Ceres_${{ github.ref_name }}_aarch64.dmg) |
+            | Linux (binary) | [ceres](https://github.com/subs-cantcode/ceres/releases/download/${{ github.ref_name }}/ceres) |
 
             ## Features
 
@@ -65,4 +60,4 @@ jobs:
           draft: false
           prerelease: false
           files: |
-            src-tauri/target/release/bundle/**/*
+            target/release/ceres
