@@ -9,6 +9,14 @@
   A minimal desktop app that puts your AI chats side by side.
 </p>
 
+<p align="center">
+  <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.1.0/Ceres_0.1.0_amd64.AppImage">🐧 Linux (.AppImage)</a>
+  &nbsp;
+  <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.1.0/Ceres_0.1.0_x64.msi">🪟 Windows (.msi)</a>
+  &nbsp;
+  <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.1.0/Ceres_0.1.0_aarch64.dmg">🍎 macOS (.dmg)</a>
+</p>
+
 ---
 
 ## What it is
