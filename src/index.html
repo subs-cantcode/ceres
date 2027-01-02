@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="styles.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ceres</title>
+    <script type="module" src="/main.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <h2>Ceres</h2>
+        <span class="sidebar-toggle" id="sidebar-toggle">☰</span>
+      </div>
+
+      <nav class="provider-list" id="provider-list">
+        <!-- Provider buttons injected by JS -->
+      </nav>
+
+      <div class="sidebar-footer" id="sidebar-footer">
+        <button class="btn-add" id="btn-add-pane">+ Add Pane</button>
+        <button class="btn-refresh" id="btn-refresh">⟳ Refresh</button>
+      </div>
+    </aside>
+
+    <!-- Main content area with panes -->
+    <main id="main">
+      <!-- Pane header bar (provider tabs) -->
+      <div class="pane-bar" id="pane-bar">
+        <!-- Active pane tabs injected by JS -->
+      </div>
+
+      <!-- Splitter handles (injected by JS) -->
+      <div class="splitter-container" id="splitter-container">
+        <!-- Splitters injected by JS -->
+      </div>
+
+      <!-- Context menu (hidden by default) -->
+      <div class="context-menu" id="context-menu" style="display: none;">
+        <div class="context-menu-item" id="cm-save-image">💾 Save image as…</div>
+        <div class="context-menu-separator"></div>
+        <div class="context-menu-item" id="cm-copy-url">🔗 Copy image URL</div>
+        <div class="context-menu-separator"></div>
+        <div class="context-menu-item" id="cm-close">❌ Close menu</div>
+      </div>
+
+      <!-- Save file dialog trigger (hidden input) -->
+      <input type="file" id="hidden-file-input" style="display: none;" webkitdirectory directory multiple />
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state">
+        <p>No providers open. Click "+ Add Pane" or select a provider from the sidebar.</p>
+      </div>
+    </main>
+
+    <!-- Sleep/wake toast -->
+    <div id="toast" class="toast"></div>
+  </body>
+</html>

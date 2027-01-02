@@ -1,5 +1,0 @@
-Package {
-    name: "ceres"
-    version: "0.3.0"
-    entry: "ceres.main"
-}

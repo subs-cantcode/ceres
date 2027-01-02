@@ -1,22 +1,37 @@
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.env
-.vscode/
-.idea/
-.DS_Store
+# Logs
+logs
 *.log
-state.json
-instance.lock
-.build-venv/
-build/
-dist/
-AppDir/
-*.AppImage
-*.spec
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# Blood
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Tauri
+/target/
+src-tauri/gen/
+src-tauri/target/
+
+# Rust
+*.rs.bak
+
+# Blood (previous experiment)
 .blood/
 *.exe
 *.dll
@@ -26,3 +41,7 @@ AppDir/
 *.o
 *.obj
 /ceres
+
+# Built binaries
+*.AppImage
+ceres

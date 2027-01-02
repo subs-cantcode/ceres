@@ -1,0 +1,430 @@
+/* Ceres — Tauri v2 desktop app */
+/* Dark theme inspired by the original PySide6 design */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #1c1b1a;
+  --surface: #262523;
+  --surface-hover: #302e2b;
+  --text: #e8e2d6;
+  --muted: #9c968a;
+  --accent: #5fb3a8;
+  --accent-hover: #4d9a8c;
+  --border: #3a3733;
+  --danger: #c95858;
+  --danger-hover: #b04545;
+  --success: #8fbf7f;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Source Serif 4", "Source Serif Pro", Georgia, serif;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* ========================================================================= */
+/* Sidebar                                                                   */
+/* ========================================================================= */
+
+#sidebar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 100%;
+  background-color: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: width 0.2s;
+}
+
+#sidebar.collapsed {
+  width: 48px;
+}
+
+#sidebar:not(.collapsed) {
+  width: 220px;
+}
+
+.sidebar-header {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.sidebar-toggle {
+  font-size: 18px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.sidebar-toggle:hover {
+  color: var(--text);
+}
+
+.provider-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.provider-btn {
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.provider-btn:hover {
+  background-color: var(--surface-hover);
+  color: var(--text);
+}
+
+.provider-btn.active {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+.provider-remove,
+.provider-sleep,
+.provider-wake {
+  position: absolute;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.provider-remove {
+  right: 32px;
+  color: var(--danger);
+}
+
+.provider-remove:hover {
+  background-color: rgba(201, 88, 88, 0.2);
+  opacity: 1;
+}
+
+.provider-sleep {
+  color: var(--muted);
+}
+
+.provider-sleep:hover {
+  background-color: var(--surface-hover);
+  opacity: 1;
+}
+
+.provider-wake {
+  color: var(--success);
+}
+
+.provider-wake:hover {
+  background-color: rgba(143, 191, 127, 0.2);
+  opacity: 1;
+}
+
+.sidebar-footer {
+  padding: 10px 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.btn-add,
+.btn-refresh {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.btn-add {
+  background-color: var(--surface-hover);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-add:hover {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+.btn-refresh {
+  background-color: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+.btn-refresh:hover {
+  background-color: var(--surface-hover);
+  color: var(--text);
+}
+
+/* ========================================================================= */
+/* Main content area                                                         */
+/* ========================================================================= */
+
+#main {
+  position: absolute;
+  top: 0;
+  left: 48px;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+#main #sidebar.collapsed ~ &,
+#sidebar.collapsed + #main {
+  left: 48px;
+}
+
+.pane-bar {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 4px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.pane-tab {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--muted);
+  background-color: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pane-tab:hover {
+  background-color: var(--surface-hover);
+  color: var(--text);
+}
+
+.pane-tab.active {
+  background-color: var(--surface-hover);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.pane-tab.sleeping {
+  opacity: 0.6;
+  background-color: #2a2622;
+}
+
+.pane-tab-close {
+  font-size: 10px;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+.pane-tab-close:hover {
+  background-color: var(--danger);
+  color: #fff;
+}
+
+.empty-state {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+  padding: 40px;
+}
+
+/* ========================================================================= */
+/* Splitters                                                                 */
+/* ========================================================================= */
+
+.splitter-container {
+  position: absolute;
+  top: 32px;
+  left: 48px;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+.splitter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  cursor: ew-resize;
+  z-index: 50;
+  background-color: transparent;
+}
+
+.splitter::before {
+  content: "";
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  width: 2px;
+  height: 20%;
+  background-color: var(--border);
+  transform: translateX(-50%);
+}
+
+.splitter:hover::before {
+  background-color: var(--accent);
+}
+
+.splitter-container.dragging .splitter {
+  cursor: ew-resize;
+}
+
+/* ========================================================================= */
+/* Context menu                                                              */
+/* ========================================================================= */
+
+.context-menu {
+  position: fixed;
+  z-index: 1000;
+  display: none;
+  min-width: 180px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px var(--shadow);
+  padding: 6px 0;
+}
+
+.context-menu-item {
+  width: 100%;
+  padding: 8px 14px;
+  text-align: left;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.context-menu-item:hover {
+  background-color: var(--surface-hover);
+}
+
+.context-menu-separator {
+  height: 1px;
+  background-color: var(--border);
+  margin: 4px 0;
+}
+
+/* ========================================================================= */
+/* Toast                                                                     */
+/* ========================================================================= */
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--surface);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 12px var(--shadow);
+  font-size: 12px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 1000;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* ========================================================================= */
+/* Scrollbar                                                                 */
+/* ========================================================================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* ========================================================================= */
+/* Focus outline                                                             */
+/* ========================================================================= */
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

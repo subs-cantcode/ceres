@@ -1,0 +1,13 @@
+{
+  "name": "ceres",
+  "private": true,
+  "version": "0.3.0",
+  "description": "A minimal desktop app that puts your AI chats side by side.",
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
