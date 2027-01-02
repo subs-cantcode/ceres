@@ -9,13 +9,27 @@
   A minimal desktop app that puts your AI chats side by side.
 </p>
 
-<p align="center">
-  <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.0.3/Ceres_0.0.3_amd64.AppImage">🐧 Linux (.AppImage)</a>
-  &nbsp;
-  <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.0.3/Ceres_0.0.3_x64.msi">🪟 Windows (.msi)</a>
-  &nbsp;
-  <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.0.3/Ceres_0.0.3_aarch64.dmg">🍎 macOS (.dmg)</a>
-</p>
+<div align="center">
+  <table>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.0.3/Ceres_0.0.3_amd64.AppImage">
+          <img src="https://img.shields.io/badge/Linux-.AppImage-black?style=for-the-badge&logo=linux&logoColor=white" alt="Linux (.AppImage)">
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.0.3/Ceres_0.0.3_x64.msi">
+          <img src="https://img.shields.io/badge/Windows-.msi-black?style=for-the-badge&logo=windows&logoColor=white" alt="Windows (.msi)">
+        </a>
+      </td>
+      <td align="center">
+        <a href="https://github.com/subs-cantcode/ceres/releases/download/v0.0.3/Ceres_0.0.3_aarch64.dmg">
+          <img src="https://img.shields.io/badge/macOS-.dmg-black?style=for-the-badge&logo=apple&logoColor=white" alt="macOS (.dmg)">
+        </a>
+      </td>
+    </tr>
+  </table>
+</div>
 
 ---
 
