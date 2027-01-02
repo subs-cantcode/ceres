@@ -45,3 +45,4 @@ src-tauri/target/
 # Built binaries
 *.AppImage
 ceres
+*.jpg

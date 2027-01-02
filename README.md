@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="src-tauri/icons/ceres.png" width="128" alt="Ceres icon">
+  <img src="ceres.png" width="128" alt="Ceres icon">
 </p>
 
 <h1 align="center">Ceres</h1>
