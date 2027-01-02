@@ -9,6 +9,8 @@ jobs:
   release:
     name: Build and Release
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,13 +26,16 @@ jobs:
       - name: Install frontend dependencies
         run: npm install
 
-      - name: Install system dependencies (Linux)
+      - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.0-dev libappindicator3-dev librsvg2-dev pathelf
 
       - name: Build Tauri app
-        run: npm run tauri build
+        run: cargo build --release
+
+      - name: Bundle Linux AppImage
+        run: npm run tauri build -- --config src-tauri/tauri.conf.json
 
       - name: Create Release
         uses: softprops/action-gh-release@v1
@@ -39,7 +44,24 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           name: "Ceres ${{ github.ref_name }}"
-          body: "Ceres ${{ github.ref_name }} — Tauri v2 desktop app with side-by-side AI panes"
+          body: |
+            # Ceres ${{ github.ref_name }}
+
+            ## Downloads
+
+            | Platform | File |
+            |----------|------|
+            | Linux (.AppImage) | [Ceres_${{ github.ref_name }}_amd64.AppImage](https://github.com/subs-cantcode/ceres/releases/download/${{ github.ref_name }}/Ceres_${{ github.ref_name }}_amd64.AppImage) |
+            | Windows (.msi) | [Ceres_${{ github.ref_name }}_x64.msi](https://github.com/subs-cantcode/ceres/releases/download/${{ github.ref_name }}/Ceres_${{ github.ref_name }}_x64.msi) |
+            | macOS (.dmg) | [Ceres_${{ github.ref_name }}_aarch64.dmg](https://github.com/subs-cantcode/ceres/releases/download/${{ github.ref_name }}/Ceres_${{ github.ref_name }}_aarch64.dmg) |
+
+            ## Features
+
+            - Side-by-side AI chat panes with native web views
+            - Sleep mode for inactive panes
+            - Image download from any provider
+            - Under 10 MB binary
+
           draft: false
           prerelease: false
           files: |
