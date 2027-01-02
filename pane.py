@@ -169,9 +169,14 @@ class ImageSaveWebEngineView(QWebEngineView):
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self._context_menu_open = False
 
     def contextMenuEvent(self, event):
+        if self._context_menu_open:
+            event.accept()
+            return
         pos = event.pos()
+        self._context_menu_open = True
         script = (
             "(function() {"
             "  var el = document.elementFromPoint(%d, %d);"
@@ -190,17 +195,20 @@ class ImageSaveWebEngineView(QWebEngineView):
         event.accept()
 
     def _handle_image_src(self, src, pos):
-        if not (src and isinstance(src, str) and src.strip()):
-            return
-        url = QUrl(src)
-        if not url.isValid():
-            return
-        menu = QMenu(self)
-        action = menu.addAction("Save image as\u2026")
-        global_pos = self.mapToGlobal(pos)
-        chosen = menu.exec(global_pos)
-        if chosen is action:
-            self.save_image_requested.emit(url)
+        try:
+            if not (src and isinstance(src, str) and src.strip()):
+                return
+            url = QUrl(src)
+            if not url.isValid():
+                return
+            menu = QMenu(self)
+            action = menu.addAction("Save image as\u2026")
+            global_pos = self.mapToGlobal(pos)
+            chosen = menu.exec(global_pos)
+            if chosen is action:
+                self.save_image_requested.emit(url)
+        finally:
+            self._context_menu_open = False
 
 
 class Pane(QWidget):
